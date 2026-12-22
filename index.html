@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCEND Launcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-mark">A</div>
+            <span>ASCEND<span class="brand-dot">.</span></span>
+        </div>
+
+        <nav class="main-nav">
+            <a href="#" class="active" data-page="home">HOME</a>
+            <a href="#" data-page="library">LIBRARY</a>
+            <a href="#" data-page="versions">VERSIONS</a>
+        </nav>
+
+        <div class="profile-area">
+
+            <button class="profile-button" id="profile-button">
+                <img id="profile-image" alt="Profile picture">
+                <span id="profile-letter">A</span>
+            </button>
+
+            <div class="profile-menu" id="profile-menu">
+
+                <div class="profile-menu-header">
+                    <span class="profile-menu-label">SIGNED IN AS</span>
+                    <strong id="profile-name">Discord User</strong>
+                </div>
+
+                <div class="profile-menu-divider"></div>
+
+                <button class="profile-menu-item" id="open-settings">
+                    <span>⚙</span>
+                    Settings
+                </button>
+
+                <button class="profile-menu-item" id="quick-change-avatar">
+                    <span>◉</span>
+                    Change Profile Picture
+                </button>
+
+                <div class="profile-menu-divider"></div>
+
+                <button class="profile-menu-item sign-out-item" id="sign-out">
+                    <span>↪</span>
+                    Sign Out
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+
+        <div id="home-page" class="app-page">
+
+            <section class="hero">
+
+                <div class="hero-watermark">A</div>
+
+                <div class="hero-content">
+
+                    <div class="hero-tag">
+                        <span class="status-dot"></span>
+                        YOUR NEXT ADVENTURE STARTS HERE
+                    </div>
+
+                    <h1>
+                        RISE ABOVE<br>
+                        <span>EVERYTHING.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Your games. Your experience. Your next level.
+                        Welcome to ASCEND.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button class="play-button" id="play-now-button">
+                            <span>PLAY NOW</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+
+                        <button class="secondary-button" id="explore-library-button">
+                            EXPLORE LIBRARY
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-bottom-label">
+                    <span>ASCEND PLATFORM</span>
+                    <span>01 / 01</span>
+                </div>
+
+            </section>
+
+
+            <!-- VERSION SELECTOR -->
+
+            <section class="version-bar">
+
+                <div class="version-info">
+                    <span class="version-icon">▣</span>
+
+                    <div>
+                        <strong>GAME VERSION</strong>
+                        <p>Select the version you want to launch.</p>
+                    </div>
+                </div>
+
+                <select id="game-version">
+                    <option value="">Select a version</option>
+                    <option value="12.41">OGFN 12.41</option>
+                </select>
+
+            </section>
+
+
+            <!-- BOTTOM PANELS -->
+
+            <section class="bottom-grid">
+
+                <div class="info-panel">
+
+                    <div class="panel-heading">
+                        <span>ASCEND NEWS</span>
+                        <span class="panel-number">01</span>
+                    </div>
+
+                    <h3>Stay in the loop.</h3>
+
+                    <p>
+                        Keep up with the latest ASCEND announcements,
+                        updates, and platform news.
+                    </p>
+
+                    <a href="#" class="panel-link">
+                        VIEW ANNOUNCEMENTS →
+                    </a>
+
+                </div>
+
+
+                <div class="info-panel">
+
+                    <div class="panel-heading">
+                        <span>YOUR PLATFORM</span>
+                        <span class="panel-number">02</span>
+                    </div>
+
+                    <h3>Built for your experience.</h3>
+
+                    <p>
+                        Your gaming experience starts here.
+                        Everything you need, all in one place.
+                    </p>
+
+                    <span class="platform-status">
+                        <span class="status-dot"></span>
+                        PLATFORM ONLINE
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <footer class="launcher-footer">
+                <span>© 2026 ASCEND</span>
+                <span>BUILT TO RISE. DESIGNED TO GO BEYOND.</span>
+            </footer>
+
+        </div>
+
+
+        <!-- LIBRARY / BUILD MANAGER PAGE -->
+
+        <div id="library-page" class="app-page" hidden>
+
+            <section class="build-manager-header">
+
+                <div>
+                    <span class="settings-label">YOUR GAME COLLECTION</span>
+
+                    <h1>Build Manager<span>.</span></h1>
+
+                    <p>
+                        Import, organize, and launch your supported game builds.
+                    </p>
+                </div>
+
+                <button class="play-button" id="import-build-button">
+                    <span>＋ IMPORT BUILD</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </section>
+
+
+            <!-- IMPORT CARD -->
+
+            <section class="build-import-card">
+
+                <div class="build-import-icon">＋</div>
+
+                <div class="build-import-content">
+
+                    <span class="settings-label">ADD A GAME</span>
+
+                    <h2>Import an existing build</h2>
+
+                    <p>
+                        Select the folder containing your existing
+                        OGFN installation. ASCEND will check its files
+                        before adding it to your library.
+                    </p>
+
+                    <button class="secondary-button" id="select-build-folder">
+                        SELECT BUILD FOLDER
+                    </button>
+
+                </div>
+
+                <div class="build-import-version">
+                    <span>SUPPORTED BUILD</span>
+                    <strong>12.41</strong>
+                    <small>OGFN</small>
+                </div>
+
+            </section>
+
+
+            <!-- MY BUILDS -->
+
+            <section class="my-builds-section">
+
+                <div class="build-section-heading">
+
+                    <div>
+                        <span class="settings-label">YOUR COLLECTION</span>
+                        <h2>My Builds</h2>
+                    </div>
+
+                    <span class="build-count" id="build-count">
+                        0 BUILDS
+                    </span>
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="build-empty-state" id="build-empty-state">
+
+                    <div class="build-empty-icon">▣</div>
+
+                    <h3>Your library is waiting.</h3>
+
+                    <p>
+                        You haven't imported any builds yet.
+                        Import OGFN 12.41 to get started.
+                    </p>
+
+                    <button class="secondary-button" id="empty-import-button">
+                        IMPORT YOUR FIRST BUILD
+                    </button>
+
+                </div>
+
+
+                <!-- IMPORTED BUILDS WILL APPEAR HERE -->
+
+                <div id="build-list" class="build-list"></div>
+
+            </section>
+
+
+            <footer class="launcher-footer">
+                <span>© 2026 ASCEND</span>
+                <span>YOUR BUILDS. YOUR EXPERIENCE.</span>
+            </footer>
+
+        </div>
+
+
+        <!-- VERSIONS PAGE -->
+
+        <div id="versions-page" class="app-page" hidden>
+
+            <section class="build-manager-header">
+
+                <div>
+                    <span class="settings-label">GAME CONFIGURATION</span>
+                    <h1>Game Versions<span>.</span></h1>
+
+                    <p>
+                        Manage the versions available in your ASCEND library.
+                    </p>
+                </div>
+
+            </section>
+
+            <section class="build-import-card">
+
+                <div class="build-import-icon">▣</div>
+
+                <div class="build-import-content">
+                    <span class="settings-label">AVAILABLE VERSION</span>
+
+                    <h2>OGFN 12.41</h2>
+
+                    <p>
+                        Import a compatible existing installation
+                        through the Build Manager.
+                    </p>
+
+                    <button class="secondary-button" id="versions-import-button">
+                        IMPORT VERSION
+                    </button>
+                </div>
+
+                <div class="build-import-version">
+                    <span>BUILD</span>
+                    <strong>12.41</strong>
+                    <small>AVAILABLE</small>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- PROFILE PICTURE UPLOAD -->
+
+    <input
+        type="file"
+        id="avatar-upload"
+        accept="image/png,image/jpeg,image/webp"
+        hidden
+    >
+
+
+    <!-- SETTINGS WINDOW -->
+
+    <div class="settings-overlay" id="settings-overlay">
+
+        <div class="settings-window settings-large">
+
+            <div class="settings-header">
+
+                <div>
+                    <span>ASCEND CONFIGURATION</span>
+                    <h2>Settings</h2>
+                </div>
+
+                <button id="close-settings" aria-label="Close settings">
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="settings-layout">
+
+                <aside class="settings-sidebar">
+
+                    <span class="settings-nav-label">PREFERENCES</span>
+
+                    <button class="settings-tab active" data-tab="general">
+                        <span>⚙</span>
+                        General
+                    </button>
+
+                    <button class="settings-tab" data-tab="appearance">
+                        <span>◈</span>
+                        Appearance
+                    </button>
+
+                    <button class="settings-tab" data-tab="game">
+                        <span>▣</span>
+                        Game
+                    </button>
+
+                    <button class="settings-tab" data-tab="performance">
+                        <span>ϟ</span>
+                        Performance
+                    </button>
+
+                    <div class="settings-sidebar-divider"></div>
+
+                    <button class="settings-tab" data-tab="about">
+                        <span>ⓘ</span>
+                        About ASCEND
+                    </button>
+
+                </aside>
+
+
+                <div class="settings-content">
+
+                    <!-- GENERAL -->
+
+                    <section class="settings-page active" id="tab-general">
+
+                        <span class="settings-label">PREFERENCES</span>
+                        <h3>General Settings</h3>
+                        <p>Manage your launcher experience.</p>
+
+                        <div class="settings-option">
+                            <div>
+                                <strong>Launch with Windows</strong>
+                                <p>Automatically start ASCEND when your PC starts.</p>
+                            </div>
+                            <span class="coming-soon">COMING SOON</span>
+                        </div>
+
+                        <div class="settings-option">
+                            <div>
+                                <strong>Launcher Notifications</strong>
+                                <p>Receive announcements and launcher updates.</p>
+                            </div>
+                            <span class="coming-soon">COMING SOON</span>
+                        </div>
+
+                    </section>
+
+
+                    <!-- APPEARANCE -->
+
+                    <section class="settings-page" id="tab-appearance">
+
+                        <span class="settings-label">PERSONALIZATION</span>
+                        <h3>Appearance</h3>
+                        <p>Customize the look of ASCEND.</p>
+
+                        <div class="settings-option">
+                            <div>
+                                <strong>Launcher Theme</strong>
+                                <p>Choose the appearance of your launcher.</p>
+                            </div>
+
+                            <select id="launcher-theme">
+                                <option value="dark">Dark</option>
+                                <option value="midnight">Midnight Blue</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-option">
+                            <div>
+                                <strong>Accent Color</strong>
+                                <p>Choose your launcher's highlight color.</p>
+                            </div>
+
+                            <select id="accent-color">
+                                <option value="blue">Icy Blue</option>
+                                <option value="purple">Purple</option>
+                                <option value="red">Red</option>
+                                <option value="green">Green</option>
+                            </select>
+                        </div>
+
+                    </section>
+
+
+                    <!-- GAME -->
+
+                    <section class="settings-page" id="tab-game">
+
+                        <span class="settings-label">GAME CONFIGURATION</span>
+                        <h3>Game Settings</h3>
+                        <p>Manage your game preferences.</p>
+
+                        <div class="settings-option">
+                            <div>
+                                <strong>Default Game Version</strong>
+                                <p>Choose your preferred game version.</p>
+                            </div>
+
+                            <select id="settings-game-version">
+                                <option value="">No version selected</option>
+                                <option value="12.41">OGFN 12.41</option>
+                            </select>
+                        </div>
+
+                    </section>
+
+
+                    <!-- PERFORMANCE -->
+
+                    <section class="settings-page" id="tab-performance">
+
+                        <div class="performance-heading">
+
+                            <div>
+                                <span class="settings-label">ASCEND SYSTEM CONTROL</span>
+                                <h3>Performance Center</h3>
+                                <p>Configure your launcher and game experience.</p>
+                            </div>
+
+                            <div class="performance-status">
+                                <span class="status-dot"></span>
+                                CONFIGURATION READY
+                            </div>
+
+                        </div>
+
+
+                        <div class="performance-section">
+
+                            <div class="performance-section-heading">
+                                <div>
+                                    <span class="performance-overline">01 / OPTIMIZATION</span>
+                                    <h4>Performance Preset</h4>
+                                    <p>Choose how you want ASCEND configured.</p>
+                                </div>
+                            </div>
+
+                            <div class="preset-grid">
+
+                                <button class="preset-card" data-preset="balanced">
+                                    <span class="preset-icon">◈</span>
+                                    <strong>Balanced</strong>
+                                    <span>Everyday configuration</span>
+                                    <small>DEFAULT</small>
+                                </button>
+
+                                <button class="preset-card" data-preset="performance">
+                                    <span class="preset-icon">ϟ</span>
+                                    <strong>Performance</strong>
+                                    <span>Reduced launcher activity</span>
+                                    <small>OPTIMIZED</small>
+                                </button>
+
+                                <button class="preset-card" data-preset="maximum">
+                                    <span class="preset-icon">✦</span>
+                                    <strong>Maximum</strong>
+                                    <span>Minimal launcher visuals</span>
+                                    <small>MINIMAL</small>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="performance-section">
+
+                            <div class="performance-section-heading">
+                                <div>
+                                    <span class="performance-overline">02 / DISPLAY</span>
+                                    <h4>Display Configuration</h4>
+                                    <p>Choose your preferred game display options.</p>
+                                </div>
+                            </div>
+
+                            <div class="performance-settings-grid">
+
+                                <div class="performance-setting-card">
+                                    <span class="performance-card-icon">▣</span>
+
+                                    <div>
+                                        <strong>Display Mode</strong>
+                                        <p>Choose your preferred window mode.</p>
+                                    </div>
+
+                                    <select id="display-mode">
+                                        <option value="fullscreen">Fullscreen</option>
+                                        <option value="windowed">Windowed</option>
+                                        <option value="borderless">Borderless</option>
+                                    </select>
+                                </div>
+
+                                <div class="performance-setting-card">
+                                    <span class="performance-card-icon">▤</span>
+
+                                    <div>
+                                        <strong>Resolution</strong>
+                                        <p>Choose your preferred game resolution.</p>
+                                    </div>
+
+                                    <select id="game-resolution">
+                                        <option value="1920x1080">1920 × 1080</option>
+                                        <option value="1600x900">1600 × 900</option>
+                                        <option value="1280x720">1280 × 720</option>
+                                        <option value="native">Use system default</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="performance-section">
+
+                            <div class="performance-section-heading">
+                                <div>
+                                    <span class="performance-overline">03 / LAUNCHER</span>
+                                    <h4>Launcher Optimization</h4>
+                                    <p>Control ASCEND's own background activity and visuals.</p>
+                                </div>
+                            </div>
+
+                            <div class="performance-setting-card">
+                                <span class="performance-card-icon">ϟ</span>
+
+                                <div>
+                                    <strong>Background Activity</strong>
+                                    <p>Choose how much background activity ASCEND should use.</p>
+                                </div>
+
+                                <select id="background-activity">
+                                    <option value="normal">Normal</option>
+                                    <option value="reduced">Reduced</option>
+                                </select>
+                            </div>
+
+                            <div class="performance-setting-card">
+                                <span class="performance-card-icon">✧</span>
+
+                                <div>
+                                    <strong>Launcher Animations</strong>
+                                    <p>Enable or disable interface animations.</p>
+                                </div>
+
+                                <select id="launcher-animations">
+                                    <option value="enabled">Enabled</option>
+                                    <option value="disabled">Disabled</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+
+                        <div class="performance-section">
+
+                            <div class="performance-section-heading">
+                                <div>
+                                    <span class="performance-overline">04 / HARDWARE</span>
+                                    <h4>System Information</h4>
+                                    <p>Hardware information detected from your PC.</p>
+                                </div>
+
+                                <span class="coming-soon">CONNECTING NEXT</span>
+                            </div>
+
+                            <div class="system-info-grid">
+
+                                <div class="system-info-card">
+                                    <span>PROCESSOR</span>
+                                    <strong id="system-cpu">Awaiting detection</strong>
+                                    <small>CPU</small>
+                                </div>
+
+                                <div class="system-info-card">
+                                    <span>GRAPHICS</span>
+                                    <strong id="system-gpu">Awaiting detection</strong>
+                                    <small>GPU</small>
+                                </div>
+
+                                <div class="system-info-card">
+                                    <span>MEMORY</span>
+                                    <strong id="system-ram">Awaiting detection</strong>
+                                    <small>INSTALLED RAM</small>
+                                </div>
+
+                                <div class="system-info-card">
+                                    <span>OPERATING SYSTEM</span>
+                                    <strong id="system-os">Awaiting detection</strong>
+                                    <small>WINDOWS</small>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="performance-save-area">
+                            <div>
+                                <strong>Configuration Preferences</strong>
+                                <p>Your preferences are saved automatically.</p>
+                            </div>
+
+                            <span id="performance-save-status">
+                                <span class="status-dot"></span>
+                                ALL CHANGES SAVED
+                            </span>
+                        </div>
+
+                        <p class="settings-note">
+                            Display settings will be applied when supported
+                            game-launch integration is connected. Launcher
+                            presets do not guarantee increased in-game FPS.
+                        </p>
+
+                    </section>
+
+
+                    <!-- ABOUT -->
+
+                    <section class="settings-page" id="tab-about">
+
+                        <span class="settings-label">INFORMATION</span>
+                        <h3>About ASCEND</h3>
+                        <p>Everything about your launcher.</p>
+
+                        <div class="about-logo">A</div>
+
+                        <h2 class="about-title">
+                            ASCEND<span>.</span>
+                        </h2>
+
+                        <p class="about-description">
+                            Built to rise. Designed to go beyond.
+                        </p>
+
+                        <div class="settings-option">
+                            <strong>Launcher Version</strong>
+                            <span>1.0.0</span>
+                        </div>
+
+                        <div class="settings-option">
+                            <strong>Platform</strong>
+                            <span>Windows PC</span>
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
