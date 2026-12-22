@@ -1,6 +1,6 @@
 {
   "name": "ascend",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "ASCEND Game Launcher",
   "main": "main.js",
   "scripts": {
