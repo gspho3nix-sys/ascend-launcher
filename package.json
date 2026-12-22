@@ -25,6 +25,11 @@
     "directories": {
       "output": "release"
     },
+    "publish": {
+  "provider": "github",
+  "owner": "gspho3nix-sys",
+  "repo": "ascend-launcher"
+},
     "files": [
       "**/*",
       "!release/**",

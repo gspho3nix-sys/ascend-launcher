@@ -20,8 +20,9 @@ const fs = require("fs/promises");
 const path = require("path");
 
 const { CLIENT_ID } = require("./auth/discord");
-
-
+const { autoUpdater } = require("electron-updater");
+autoUpdater.autoDownload = false;
+autoUpdater.autoInstallOnAppQuit = true;
 /* ==========================================
    1. CONFIGURATION
 ========================================== */
@@ -976,11 +977,53 @@ ipcMain.handle(
 /* ==========================================
    15. APP STARTUP
 ========================================== */
+autoUpdater.on("update-available", async () => {
+    const result = await dialog.showMessageBox(mainWindow, {
+        type: "info",
+        title: "ASCEND Update Available",
+        message: "A new version of ASCEND is available.",
+        detail: "Would you like to download it now?",
+        buttons: ["Download Update", "Later"],
+        defaultId: 0,
+        cancelId: 1
+    });
 
+    if (result.response === 0) {
+        autoUpdater.downloadUpdate();
+    }
+});
+
+autoUpdater.on("update-downloaded", async () => {
+    const result = await dialog.showMessageBox(mainWindow, {
+        type: "info",
+        title: "Update Ready",
+        message: "The ASCEND update has finished downloading.",
+        detail: "Restart ASCEND to install the update.",
+        buttons: ["Restart Now", "Later"],
+        defaultId: 0,
+        cancelId: 1
+    });
+
+    if (result.response === 0) {
+        autoUpdater.quitAndInstall();
+    }
+});
 app.whenReady().then(async () => {
     try {
         createWindow();
         await loadLauncher();
+
+        // Check for updates only in the installed application
+        if (app.isPackaged) {
+            setTimeout(() => {
+                autoUpdater.checkForUpdates().catch(error => {
+                    console.error(
+                        "[ASCEND] Update check failed:",
+                        error
+                    );
+                });
+            }, 5000);
+        }
 
     } catch (error) {
         console.error(
