@@ -1,4 +1,3 @@
-
 {
   "name": "ascend",
   "version": "1.0.0",
@@ -47,5 +46,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }
