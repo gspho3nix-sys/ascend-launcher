@@ -899,3 +899,155 @@ if (document.readyState === "loading") {
 } else {
     initializeAscend();
 }
+/* ==========================================
+   ASCEND UPDATE CENTER
+========================================== */
+
+(() => {
+    const updater = window.ascendUpdater;
+
+    const overlay = document.getElementById("update-overlay");
+    const status = document.getElementById("update-status");
+    const title = document.getElementById("update-title");
+    const description = document.getElementById("update-description");
+    const version = document.getElementById("update-version");
+
+    const progress = document.getElementById("update-progress-container");
+    const progressFill = document.getElementById("update-progress-fill");
+    const progressLabel = document.getElementById("update-progress-label");
+    const progressPercent = document.getElementById("update-progress-percent");
+
+    const primaryButton = document.getElementById("update-primary-button");
+    const laterButton = document.getElementById("update-later-button");
+
+    if (
+        !updater ||
+        !overlay ||
+        !primaryButton ||
+        !laterButton
+    ) {
+        console.error("[ASCEND] Update center could not initialize.");
+        return;
+    }
+
+    let updateState = "available";
+
+    function showUpdateCenter() {
+        overlay.classList.add("active");
+    }
+
+    function hideUpdateCenter() {
+        overlay.classList.remove("active");
+    }
+
+    updater.onAvailable((info) => {
+        updateState = "available";
+
+        status.textContent = "UPDATE AVAILABLE";
+        title.textContent = "A new update awaits.";
+        description.textContent =
+            "A new version of ASCEND is ready. Download it now to get the latest improvements.";
+
+        version.textContent = info.version || "AVAILABLE";
+
+        progress.classList.remove("visible");
+        progressFill.style.width = "0%";
+
+        primaryButton.disabled = false;
+        primaryButton.textContent = "DOWNLOAD UPDATE";
+        laterButton.textContent = "REMIND ME LATER";
+
+        showUpdateCenter();
+    });
+
+    primaryButton.addEventListener("click", async () => {
+        if (updateState === "downloaded") {
+            await updater.restart();
+            return;
+        }
+
+        primaryButton.disabled = true;
+        primaryButton.textContent = "STARTING DOWNLOAD...";
+
+        const result = await updater.download();
+
+        if (!result || !result.success) {
+            updateState = "available";
+
+            status.textContent = "DOWNLOAD ERROR";
+            title.textContent = "Download couldn't start.";
+            description.textContent =
+                result?.message || "Please try downloading the update again.";
+
+            primaryButton.disabled = false;
+            primaryButton.textContent = "TRY AGAIN";
+        } else {
+            updateState = "downloading";
+
+            status.textContent = "DOWNLOADING";
+            primaryButton.textContent = "DOWNLOADING...";
+            progress.classList.add("visible");
+        }
+    });
+
+    laterButton.addEventListener("click", () => {
+        hideUpdateCenter();
+    });
+
+    updater.onProgress((info) => {
+        updateState = "downloading";
+
+        const percent = Math.max(
+            0,
+            Math.min(100, Number(info.percent) || 0)
+        );
+
+        status.textContent = "DOWNLOADING";
+        progress.classList.add("visible");
+
+        progressFill.style.width = `${percent}%`;
+        progressPercent.textContent = `${percent}%`;
+        progressLabel.textContent = "Downloading update...";
+
+        primaryButton.disabled = true;
+        primaryButton.textContent = "DOWNLOADING...";
+    });
+
+    updater.onDownloaded((info) => {
+        updateState = "downloaded";
+
+        status.textContent = "UPDATE READY";
+        title.textContent = "Ready to restart.";
+        description.textContent =
+            "ASCEND has finished downloading the update. Restart the launcher to install it.";
+
+        version.textContent = info.version || version.textContent;
+
+        progress.classList.add("visible");
+        progressFill.style.width = "100%";
+        progressPercent.textContent = "100%";
+        progressLabel.textContent = "Download complete";
+
+        primaryButton.disabled = false;
+        primaryButton.textContent = "RESTART & INSTALL";
+        laterButton.textContent = "LATER";
+
+        showUpdateCenter();
+    });
+
+    updater.onError((info) => {
+        updateState = "available";
+
+        status.textContent = "UPDATE ERROR";
+        title.textContent = "Something went wrong.";
+        description.textContent =
+            info.message || "ASCEND couldn't complete the update.";
+
+        primaryButton.disabled = false;
+        primaryButton.textContent = "TRY AGAIN";
+
+        showUpdateCenter();
+    });
+
+    console.log("[ASCEND] Update center initialized.");
+})();

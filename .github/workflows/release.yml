@@ -27,6 +27,6 @@ jobs:
         run: npm ci
 
       - name: Build and publish ASCEND
-        run: npm run build -- --win nsis --x64 --publish always
+       run: npm run build -- --win nsis --x64 --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -40,3 +40,64 @@ contextBridge.exposeInMainWorld("ascendBuilds", {
     launchBuild: (buildId) =>
         ipcRenderer.invoke("build:launch", buildId)
 });
+
+
+/* ==========================================
+   ASCEND AUTOMATIC UPDATES
+========================================== */
+
+contextBridge.exposeInMainWorld("ascendUpdater", {
+    download: () =>
+        ipcRenderer.invoke("ascend:update-download"),
+
+    restart: () =>
+        ipcRenderer.invoke("ascend:update-restart"),
+
+    onAvailable: (callback) => {
+        const listener = (_event, data) => callback(data);
+        ipcRenderer.on("ascend:update-available", listener);
+
+        return () => {
+            ipcRenderer.removeListener(
+                "ascend:update-available",
+                listener
+            );
+        };
+    },
+
+    onProgress: (callback) => {
+        const listener = (_event, data) => callback(data);
+        ipcRenderer.on("ascend:update-progress", listener);
+
+        return () => {
+            ipcRenderer.removeListener(
+                "ascend:update-progress",
+                listener
+            );
+        };
+    },
+
+    onDownloaded: (callback) => {
+        const listener = (_event, data) => callback(data);
+        ipcRenderer.on("ascend:update-downloaded", listener);
+
+        return () => {
+            ipcRenderer.removeListener(
+                "ascend:update-downloaded",
+                listener
+            );
+        };
+    },
+
+    onError: (callback) => {
+        const listener = (_event, data) => callback(data);
+        ipcRenderer.on("ascend:update-error", listener);
+
+        return () => {
+            ipcRenderer.removeListener(
+                "ascend:update-error",
+                listener
+            );
+        };
+    }
+});

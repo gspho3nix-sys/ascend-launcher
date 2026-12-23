@@ -2134,3 +2134,193 @@ main,
         transition: none !important;
     }
 }
+/* ==========================================
+   ASCEND UPDATE CENTER
+========================================== */
+
+.update-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(3, 6, 12, 0.82);
+    backdrop-filter: blur(12px);
+}
+
+.update-overlay.active {
+    display: flex;
+    animation: ascendUpdateFade 0.25s ease;
+}
+
+.update-card {
+    width: min(520px, 100%);
+    padding: 36px;
+    border: 1px solid rgba(117, 191, 255, 0.24);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #111923, #080b11 70%);
+    box-shadow:
+        0 24px 90px rgba(0, 0, 0, 0.55),
+        0 0 45px rgba(117, 191, 255, 0.08);
+    color: #f3f7fc;
+}
+
+.update-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.update-brand {
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.update-brand span {
+    color: #75bfff;
+}
+
+.update-status {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #75bfff;
+    border: 1px solid rgba(117, 191, 255, 0.25);
+    border-radius: 30px;
+    padding: 8px 11px;
+}
+
+.update-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 34px 0 22px;
+    border-radius: 17px;
+    background: rgba(117, 191, 255, 0.1);
+    color: #75bfff;
+    font-size: 30px;
+    border: 1px solid rgba(117, 191, 255, 0.25);
+}
+
+.update-card h1 {
+    font-size: 29px;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.update-description {
+    color: #aeb9c8;
+    line-height: 1.65;
+    margin: 0 0 22px;
+}
+
+.update-version {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #8290a2;
+    margin-bottom: 24px;
+}
+
+.update-version span {
+    color: #eaf5ff;
+    margin-left: 8px;
+}
+
+.update-progress {
+    display: none;
+    margin: 0 0 24px;
+}
+
+.update-progress.visible {
+    display: block;
+}
+
+.update-progress-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #222d39;
+}
+
+.update-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #579ddf, #a7dcff);
+    transition: width 0.2s ease;
+}
+
+.update-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    color: #9eacbd;
+    font-size: 11px;
+}
+
+.update-primary {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 10px;
+    background: #75bfff;
+    color: #07111d;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.update-primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.update-primary:disabled {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+}
+
+.update-later {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    border: 1px solid rgba(180, 200, 220, 0.14);
+    border-radius: 10px;
+    background: transparent;
+    color: #aeb9c8;
+    cursor: pointer;
+}
+
+.update-later:hover {
+    border-color: rgba(117, 191, 255, 0.4);
+    color: #fff;
+}
+
+.update-footer {
+    margin-top: 28px;
+    text-align: center;
+    color: #667589;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@keyframes ascendUpdateFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 520px) {
+    .update-card {
+        padding: 26px 22px;
+    }
+
+    .update-card h1 {
+        font-size: 24px;
+    }
+}

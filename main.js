@@ -54,6 +54,7 @@ function createWindow() {
         minWidth: 1000,
         minHeight: 650,
         title: "ASCEND",
+        icon: path.join(__dirname, "assets", "ascend.ico"),
         backgroundColor: "#08090C",
         autoHideMenuBar: true,
         show: false,
@@ -77,7 +78,6 @@ function createWindow() {
 
     return mainWindow;
 }
-
 
 async function loadLauncher() {
     const user = await getSavedUser();
@@ -975,42 +975,116 @@ ipcMain.handle(
 
 
 /* ==========================================
-   15. APP STARTUP
+   15. APP STARTUP AND AUTOMATIC UPDATES
 ========================================== */
-autoUpdater.on("update-available", async () => {
-    const result = await dialog.showMessageBox(mainWindow, {
-        type: "info",
-        title: "ASCEND Update Available",
-        message: "A new version of ASCEND is available.",
-        detail: "Would you like to download it now?",
-        buttons: ["Download Update", "Later"],
-        defaultId: 0,
-        cancelId: 1
-    });
 
-    if (result.response === 0) {
-        autoUpdater.downloadUpdate();
+// Send update information to the launcher window
+function sendUpdateMessage(channel, data = {}) {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send(channel, data);
+    }
+}
+
+// Update available
+autoUpdater.on("update-available", (info) => {
+    console.log(
+        "[ASCEND] Update available:",
+        info.version
+    );
+
+    sendUpdateMessage("ascend:update-available", {
+        version: info.version
+    });
+});
+
+// No update available
+autoUpdater.on("update-not-available", (info) => {
+    console.log(
+        "[ASCEND] ASCEND is up to date."
+    );
+
+    sendUpdateMessage("ascend:update-not-available", {
+        version: info.version
+    });
+});
+
+// Download progress
+autoUpdater.on("download-progress", (progress) => {
+    sendUpdateMessage("ascend:update-progress", {
+        percent: Math.round(progress.percent),
+        bytesPerSecond: progress.bytesPerSecond,
+        transferred: progress.transferred,
+        total: progress.total
+    });
+});
+
+// Update downloaded
+autoUpdater.on("update-downloaded", (info) => {
+    console.log(
+        "[ASCEND] Update downloaded:",
+        info.version
+    );
+
+    sendUpdateMessage("ascend:update-downloaded", {
+        version: info.version
+    });
+});
+
+// Update errors
+autoUpdater.on("error", (error) => {
+    console.error(
+        "[ASCEND] Update error:",
+        error
+    );
+
+    sendUpdateMessage("ascend:update-error", {
+        message: error.message || "An update error occurred."
+    });
+});
+
+// Start downloading when the user clicks Download
+ipcMain.handle("ascend:update-download", async () => {
+    try {
+        autoUpdater.downloadUpdate().catch(error => {
+            console.error(
+                "[ASCEND] Download failed:",
+                error
+            );
+
+            sendUpdateMessage("ascend:update-error", {
+                message: error.message || "Download failed."
+            });
+        });
+
+        return { success: true };
+
+    } catch (error) {
+        console.error(
+            "[ASCEND] Could not start update download:",
+            error
+        );
+
+        return {
+            success: false,
+            message: error.message || "Could not start download."
+        };
     }
 });
 
-autoUpdater.on("update-downloaded", async () => {
-    const result = await dialog.showMessageBox(mainWindow, {
-        type: "info",
-        title: "Update Ready",
-        message: "The ASCEND update has finished downloading.",
-        detail: "Restart ASCEND to install the update.",
-        buttons: ["Restart Now", "Later"],
-        defaultId: 0,
-        cancelId: 1
-    });
-
-    if (result.response === 0) {
+// Restart and install the downloaded update
+ipcMain.handle("ascend:update-restart", () => {
+    setImmediate(() => {
         autoUpdater.quitAndInstall();
-    }
+    });
+
+    return { success: true };
 });
+
+// Application startup
 app.whenReady().then(async () => {
     try {
         createWindow();
+
         await loadLauncher();
 
         // Check for updates only in the installed application
